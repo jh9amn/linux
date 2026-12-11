@@ -1,0 +1,310 @@
+pwd
+cd ../
+ls 
+cd temp
+mkdir my-first-web
+
+- nested folder
+mkdir -p my/folder/one
+touch 1.txt
+vim 1.txt
+cp 1.txt /root/aman.txt
+
+cd /root
+cat aman.txt
+cat -n aman.txt
+less aman.txt
+clear
+history
+cd ~
+cd ../temp
+
+
+- Creating User
+whoami
+sudo adduser aman1
+su - aman1
+
+sudo apt update
+
+- giving privilege to sudo to user aman1
+exit
+sudo usermod -aG sudo aman1
+su - aman1
+sudo apt update
+sudo apt insall apache2
+
+sudo apt upgrade
+sudo apt remove apache2
+
+sudo apt install nginx
+sudo apt show nginx
+sudo apt install curl git python3
+- complete delete
+sudo apt purge apache2
+
+apt list --installed
+
+
+## Group and Permissions
+sudo groupadd developers
+sudo useradd -m rohan
+sudo useradd -m mohan
+sudo passwd rohan
+sudo passwd mohan
+cd /home
+ls
+
+- add user to developers group
+sudo usermod -aG developers rohan
+sudo usermod -aG developers mohan
+
+groups rohan
+ls -1
+ls -l
+
+explain this:
+ owner group others
+drwxr-x--- 16 aman aman 
+
+cd aman
+mkdir devs
+ls -l
+
+- change owner of directory
+sudo chown rohan devs
+ls -l
+
+- change owner of group
+sudo chgrp developers devs
+ls -l
+
+- given write permission to grp on devs folder
+chmod g+w devs
+ls -l
+- for owner
+chmod u+w devs
+- for others
+chmod o+x devs
+- for all in one go to give permission
+chmod a+w devs
+- to remove permission
+chmod a-w devs
+ls -l
+
+
+
+# chmod calculator
+chmod 435 devs
+
+
+# processes and services
+ps
+ps aux
+ps aux | grep nginx
+top
+sudo apt install htop
+htop
+kill 30414
+ps aux | grep python
+- force kill
+kill - 31948
+python3 main.py &
+pkill python
+
+
+## Services
+systemctl status nginx
+systemctl stop nginx
+systemctl start nginx
+systemctl restart nginx
+sudo systemctl reload nginx
+sudo systemctl enable nginx
+sudo systemctl disable nginx
+
+
+
+# Environment Variables, Path and bashrc
+echo $HOME vs echo HOME
+echo "hello"
+printenv
+echo $PATH
+echo $USER
+name="AMAN"
+echo $name
+export friend="ROHAN"
+echo $friend
+
+
+which ls
+which python3
+
+vim aman.sh
+chmod +x aman.sh
+aman.sh ❌
+./aman.sh
+
+sudo mv aman.sh devs/aman.sh
+
+- Append into PATH variables
+export PATH="$PATH:/home/aman/devs"
+echo $PATH
+
+cd ..
+cd ../
+aman.sh
+which aman.sh
+
+## Start a new terminal
+- not present here
+aman.sh
+echo $PATH
+echo $friend
+ls -lart
+
+- open .bashrc file and add it to access to all sessions
+- add this to last
+export friend="Rohan"
+
+- reload bashrc
+source .bashrc
+
+- it will available in every cell session
+vim .bashrc
+export PATH="$PATH:/home/aman/devs"
+source .bashrc
+
+
+# Archives and Compression
+mkdir python
+cd python
+touch main.py log.log statics templates utils.py
+cd ../
+
+tar -cf python.tar python/
+rm -rf python
+
+
+- look to tar file
+tar -tf python.tar
+
+- extract the tar file
+tar -xf python.tar
+
+cd python/
+ls
+
+cd ../
+rm -rf python/
+
+- in verbos mode showing everyting while Archiving
+tar -xvf python.tar
+
+
+# Zip/compression
+
+gzip python.tar
+ls
+gunzip python.tar.gz
+
+
+zip -r python.zip python/
+ls
+unzip python.zip
+ls
+
+
+
+Archiving: Putting to many folders and file into a container
+Compression: convert large file into small one
+Zip: preforming Archiving and Compression both
+
+
+
+# Cronjobs: Particular schedules task
+
+crontab -l
+sudo systemctl status cron
+sudo systemctl stop cron
+sudo systemctl status cron
+sudo systemctl restart cron
+sudo systemctl start cron
+sudo systemctl status cron
+
+
+- main.py
+from datetime import datetime
+currtime = datetime.now().strftime("%H:%M:%S")
+
+with open("/home/aman/time.txt", "w") as file:
+  file.write(currtime)
+
+
+crontab -e
+m h dom mon dow   command
+* * *   *   *     /usr/bin/python3 /home/aman/main.py
+
+crontab -l
+cat time.txt
+
+- for more understanding refer: crontab.guru
+
+
+# Understanding Linux Filesystem
+cd /  - Linux home
+pwd
+
+cd /home/
+cd ~ 		- home directory
+cd /
+cd /etc
+ls
+
+tail /etc/hosts
+
+cd /var
+
+cd /usr
+which python3
+
+cd /tmp
+ls
+
+
+
+# Understanding Nginx
+cd /home
+ls
+sudo apt update
+sudo apt install nginx
+sudo systemctl status nginx
+
+cd /var/www
+ls
+
+- ufw(uncomplicated firewall) is a user-friendly tool for managing firewall rules in Linux.
+sudo ufw status
+
+cd html
+ls
+cd index.nginx.debian.html
+sudo systemctl restart nginx
+
+
+cd ..
+sudo mkdir website
+sudo touch index.html - you are HTML file
+
+cd /etc/nginx/
+ls
+cd site-available/
+sudo cp default website
+vim website
+
+
+
+# Using Filezilla to transfer files
+
+
+# Conclusion
+
